@@ -5,6 +5,11 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
+/**
+ * ArticleController
+ * 
+ * Logic untuk penulis. Menggunakan Inertia Response.
+ */
 class ArticleController extends Controller
 {
     /**

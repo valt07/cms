@@ -11,6 +11,8 @@ export default function AuthenticatedLayout({ header, children }) {
     const [showingNavigationDropdown, setShowingNavigationDropdown] =
         useState(false);
 
+    console.log('User Roles:', user.roles);
+
     return (
         <div className="min-h-screen bg-gray-100 dark:bg-gray-900">
             <nav className="border-b border-gray-100 bg-white dark:border-gray-700 dark:bg-gray-800">
@@ -21,29 +23,58 @@ export default function AuthenticatedLayout({ header, children }) {
                                 <Link href="/">
                                     <ApplicationLogo className="block h-9 w-auto fill-current text-gray-800 dark:text-gray-200" />
                                 </Link>
+                                <span className="ml-4 text-xs text-red-500 font-mono border border-red-500 p-1 rounded">
+                                    DEBUG: {JSON.stringify(user.roles)}
+                                </span>
                             </div>
 
                             <div className="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                                <NavLink
-                                    href={route('dashboard')}
-                                    active={route().current('dashboard')}
-                                >
-                                    Dashboard
-                                </NavLink>
-                                <NavLink
-                                    href={route('articles.index')}
-                                    active={route().current('articles.*')}
-                                >
-                                    My Articles
-                                </NavLink>
+                                {/* Dashboard: Hidden for Admin */}
+                                {user.roles && !user.roles.includes('admin') && (
+                                    <NavLink
+                                        href={route('dashboard')}
+                                        active={route().current('dashboard')}
+                                    >
+                                        Dashboard
+                                    </NavLink>
+                                )}
 
-                                {user.roles && user.roles.some(r => ['editor', 'admin'].includes(r.name)) && (
+                                {/* Author Only */}
+                                {user.roles && user.roles.includes('author') && (
+                                    <NavLink
+                                        href={route('articles.index')}
+                                        active={route().current('articles.*')}
+                                    >
+                                        My Articles
+                                    </NavLink>
+                                )}
+
+                                {/* Editor Only */}
+                                {user.roles && user.roles.includes('editor') && (
                                     <NavLink
                                         href={route('editorial.index')}
                                         active={route().current('editorial.*')}
                                     >
                                         Editorial
                                     </NavLink>
+                                )}
+
+                                {/* Admin Only */}
+                                {user.roles && user.roles.includes('admin') && (
+                                    <>
+                                        <NavLink
+                                            href={route('admin.users.index')}
+                                            active={route().current('admin.users.*')}
+                                        >
+                                            Users
+                                        </NavLink>
+                                        <NavLink
+                                            href={route('admin.articles.index')}
+                                            active={route().current('admin.articles.*')}
+                                        >
+                                            Articles
+                                        </NavLink>
+                                    </>
                                 )}
                             </div>
                         </div>
@@ -143,25 +174,52 @@ export default function AuthenticatedLayout({ header, children }) {
                     }
                 >
                     <div className="space-y-1 pb-3 pt-2">
-                        <ResponsiveNavLink
-                            href={route('dashboard')}
-                            active={route().current('dashboard')}
-                        >
-                            Dashboard
-                        </ResponsiveNavLink>
-                        <ResponsiveNavLink
-                            href={route('articles.index')}
-                            active={route().current('articles.*')}
-                        >
-                            My Articles
-                        </ResponsiveNavLink>
-                        {user.roles && user.roles.some(r => ['editor', 'admin'].includes(r.name)) && (
+                        {/* Dashboard: Hidden for Admin */}
+                        {user.roles && !user.roles.includes('admin') && (
+                            <ResponsiveNavLink
+                                href={route('dashboard')}
+                                active={route().current('dashboard')}
+                            >
+                                Dashboard
+                            </ResponsiveNavLink>
+                        )}
+
+                        {/* Author Only */}
+                        {user.roles && user.roles.includes('author') && (
+                            <ResponsiveNavLink
+                                href={route('articles.index')}
+                                active={route().current('articles.*')}
+                            >
+                                My Articles
+                            </ResponsiveNavLink>
+                        )}
+
+                        {/* Editor Only */}
+                        {user.roles && user.roles.includes('editor') && (
                             <ResponsiveNavLink
                                 href={route('editorial.index')}
                                 active={route().current('editorial.*')}
                             >
                                 Editorial
                             </ResponsiveNavLink>
+                        )}
+
+                        {/* Admin Only */}
+                        {user.roles && user.roles.includes('admin') && (
+                            <>
+                                <ResponsiveNavLink
+                                    href={route('admin.users.index')}
+                                    active={route().current('admin.users.*')}
+                                >
+                                    Manage Users
+                                </ResponsiveNavLink>
+                                <ResponsiveNavLink
+                                    href={route('admin.articles.index')}
+                                    active={route().current('admin.articles.*')}
+                                >
+                                    Manage Articles
+                                </ResponsiveNavLink>
+                            </>
                         )}
                     </div>
 

@@ -8,16 +8,9 @@ import TextInput from '@/Components/TextInput';
 import InputError from '@/Components/InputError';
 
 export default function Review({ auth, article, comments }) {
-    const { data, setData, post, processing, errors, reset } = useForm({
-        comment: '',
-    });
+    // Simplified Review Interface (No Comments)
 
-    const submitComment = (e) => {
-        e.preventDefault();
-        post(route('editorial.comments.store', article.id), {
-            onSuccess: () => reset(),
-        });
-    };
+
 
     const updateStatus = (status) => {
         if (confirm(`Are you sure you want to ${status} this article?`)) {
@@ -73,45 +66,6 @@ export default function Review({ auth, article, comments }) {
                         </div>
                     </div>
 
-                    {/* Comments Section */}
-                    <div className="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                        <div className="p-6 text-gray-900 dark:text-gray-100">
-                            <h3 className="text-lg font-medium mb-4">Editorial Logic & Comments</h3>
-
-                            <form onSubmit={submitComment} className="mb-6">
-                                <div>
-                                    <InputLabel htmlFor="comment" value="Add Comment" />
-                                    <textarea
-                                        id="comment"
-                                        className="mt-1 block w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 dark:focus:border-indigo-600 focus:ring-indigo-500 dark:focus:ring-indigo-600 rounded-md shadow-sm"
-                                        rows="3"
-                                        value={data.comment}
-                                        onChange={(e) => setData('comment', e.target.value)}
-                                        required
-                                    ></textarea>
-                                    <InputError className="mt-2" message={errors.comment} />
-                                </div>
-                                <div className="mt-2 text-right">
-                                    <PrimaryButton disabled={processing}>Post Comment</PrimaryButton>
-                                </div>
-                            </form>
-
-                            <div className="space-y-4">
-                                {comments.map((comment) => (
-                                    <div key={comment.id} className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-                                        <div className="flex justify-between items-start">
-                                            <span className="font-semibold text-gray-800 dark:text-gray-200">{comment.user?.name}</span>
-                                            <span className="text-xs text-gray-500 dark:text-gray-400">{new Date(comment.created_at).toLocaleString()}</span>
-                                        </div>
-                                        <p className="mt-2 text-gray-700 dark:text-gray-300">{comment.comment}</p>
-                                    </div>
-                                ))}
-                                {comments.length === 0 && (
-                                    <p className="text-gray-500 dark:text-gray-400 text-center">No comments yet.</p>
-                                )}
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </AuthenticatedLayout>
